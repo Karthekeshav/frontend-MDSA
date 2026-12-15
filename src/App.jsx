@@ -108,7 +108,7 @@ export default function App() {
     const [datasetData, userData, accessData] = await Promise.all([
       api('/datasets', { token: account.token }),
       admin
-        ? api('/users', { token: account.token })
+        ? api('/users?role=USER', { token: account.token })
         : Promise.resolve({ users: [] }),
       admin
         ? api('/access', { token: account.token })
@@ -123,7 +123,7 @@ export default function App() {
 
   async function loadAccess() {
     const [userData, accessData] = await Promise.all([
-      api('/users', { token: session.token }),
+      api('/users?role=USER', { token: session.token }),
       api('/access', { token: session.token })
     ]);
 

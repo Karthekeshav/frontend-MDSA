@@ -1,16 +1,24 @@
-# React + Vite
+# FSD-25 — Data Access Control Management System (frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite interface for the Express/MongoDB backend. Regular users register, sign in and view their assigned datasets; administrators create datasets, grant/revoke access and inspect assignments. The backend enforces authorization independently of this UI.
 
-Currently, two official plugins are available:
+## Local setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start the standalone backend on port 5000 and provision an administrator using its documented bootstrap script.
+2. Run `npm ci` and `npm run dev` in this repository.
+3. Open http://localhost:5173. Vite proxies `/api` to `http://localhost:5000` by default.
+4. Sign in as an administrator, create a dataset, register a regular user, assign the dataset and verify the user can view it. Revoke access and verify the user can no longer retrieve it.
 
-## React Compiler
+## Deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a Render static site using this repository, build command `npm ci && npm run build`, publish directory `dist`. Set `VITE_API_BASE_URL` to the deployed backend HTTPS URL followed by `/api` before building. Configure the backend's `FRONTEND_URL` with the deployed frontend origin (no `/api`). Vite variables are public at build time: never put secrets in them.
 
-## Expanding the Oxlint configuration
+Backend source and API documentation: https://github.com/Karthekeshav/backend-MDSA
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Live links: pending deployment.
+
+## Verification
+
+The original extracted frontend passed `npm run build` on 15 December 2026. Re-run the build and end-to-end tests after the deployment and user-filter changes.
+
+The archive branches reference real earlier frontend commits extracted from the original full-stack repository. New feature branches record later changes.
