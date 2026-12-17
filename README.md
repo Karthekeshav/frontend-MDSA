@@ -11,11 +11,11 @@ React + Vite interface for the Express/MongoDB backend. Regular users register, 
 
 ## Deployment
 
-Create a Render static site using this repository, build command `npm ci && npm run build`, publish directory `dist`. Set `VITE_API_BASE_URL` to the deployed backend HTTPS URL followed by `/api` before building. Configure the backend's `FRONTEND_URL` with the deployed frontend origin (no `/api`). Vite variables are public at build time: never put secrets in them.
+In Vercel import this repository as a Vite project, build command `npm ci && npm run build`, output directory `dist`. Set `VITE_API_BASE_URL` to the deployed backend HTTPS URL followed by `/api` before building. Configure the backend's `FRONTEND_URL` with the deployed frontend origin (no `/api`). Vite variables are public at build time: never put secrets in them.
 
 Backend source and API documentation: https://github.com/Karthekeshav/backend-MDSA
 
-Live links: pending deployment.
+Frontend URL previously provided by the student: https://frontend-mdsa.vercel.app/ (verify against the deployed backend).
 
 ## Verification
 
